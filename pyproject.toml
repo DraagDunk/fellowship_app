@@ -10,7 +10,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.14, <3.15"
 dependencies = [
     "asgiref==3.11.1",
-    "django==6.0.5",
+    "django==6.0.11",
     "gunicorn==26.0.0",
     "packaging==26.2",
     "psycopg2-binary==2.9.12",
@@ -31,6 +31,9 @@ dev = [
 exclude-newer = "7 days"
 audit.malware-check = true
 add-bounds = "exact"
+
+[tool.uv.exclude-newer-package]
+django = false
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "fellowship_app.settings"
