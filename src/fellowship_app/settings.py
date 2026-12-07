@@ -179,6 +179,7 @@ LOGGING = {
 }
 
 # Email
+EMAIL_ENABLED = os.environ.get("DJANGO_EMAIL_ENABLED", "false").lower() in ("true", "1", "yes")
 DEFAULT_EMAIL_SENDER = os.environ.get("DJANGO_DEFAULT_EMAIL_SENDER", "noreply@example.com")
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = os.environ.get("DJANGO_EMAIL_HOST")
