@@ -1,4 +1,5 @@
 from dataclasses import asdict, dataclass, fields
+import logging
 import re
 
 from django.contrib.auth.tokens import default_token_generator
@@ -9,6 +10,8 @@ from django.utils.http import urlsafe_base64_encode
 
 from clubs.models import ClubEmailTemplate, ClubMembership
 from fellowship_app import settings
+
+logger = logging.getLogger(__name__)
 
 EMAIL_REPLACE_TOKEN_REGULAR_EXPRESSION = re.compile(r"\[\[([A-Za-z_]+)\]\]")
 
@@ -55,6 +58,10 @@ def _render_text(text: str, tokens: ClubWelcomeEmailTemplateTokens):
     return EMAIL_REPLACE_TOKEN_REGULAR_EXPRESSION.sub(sub, text)
 
 def send_welcome_email(membership: ClubMembership):
+    if not settings.EMAIL_ENABLED:
+        logger.info("Sending welcome email attempted while email support is disabled.")
+        return
+
     context = ClubWelcomeEmailTemplateContext(membership)
     tokens = context.tokens
 
