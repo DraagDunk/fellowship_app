@@ -76,7 +76,6 @@ def send_welcome_email(membership: ClubMembership):
     send_mail(
         subject=subject,
         message=body,
-        from_email=settings.DEFAULT_EMAIL_SENDER,
         recipient_list=[membership.person.email],
         fail_silently=False
     )
